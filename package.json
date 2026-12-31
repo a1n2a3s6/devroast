@@ -1,0 +1,13 @@
+{
+  "name": "devroast",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Roast your public GitHub profile. A privacy-first, open-source portfolio analyzer.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

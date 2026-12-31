@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevRoast — Your GitHub has secrets.</title>
+<meta name="description" content="Get a brutally honest, data-backed roast of your GitHub profile. No login, no tracking, just code and chaos.">
+<meta name="theme-color" content="#111110">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="OutZeroLoop">
+<meta name="keywords" content="GitHub profile analyzer, GitHub roast, developer personality, GitHub portfolio, open source, developer tools, GitHub stats">
+<link rel="canonical" href="https://a1n2a3s6.github.io/devroast/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevRoast">
+<meta property="og:url" content="https://a1n2a3s6.github.io/devroast/">
+<meta property="og:image" content="https://a1n2a3s6.github.io/devroast/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DevRoast GitHub profile analyzer preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DevRoast — Your GitHub has secrets.">
+<meta name="twitter:description" content="Get roasted. Find your developer archetype. Share the evidence.">
+<meta name="twitter:image" content="https://a1n2a3s6.github.io/devroast/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DevRoast","url":"https://a1n2a3s6.github.io/devroast/","description":"A free, open-source GitHub profile analyzer with shareable roast cards.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"OutZeroLoop"},"codeRepository":"https://github.com/a1n2a3s6/devroast"}
+</script>
+<meta property="og:title" content="DevRoast — Your GitHub has secrets.">
+<meta property="og:description" content="Enter your GitHub username. Get roasted. Share the evidence.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="nav">
+ <a href="./" class="brand" aria-label="DevRoast home"><span class="brand-mark">DR<span>.</span></span><span>devroast<span class="accent">.</span></span></a>
+ <div class="nav-right"><a class="nav-link" href="#how">How it works</a><a class="nav-link" href="#faq">FAQ</a><a class="nav-link gh-link" href="https://github.com/a1n2a3s6/devroast" target="_blank" rel="noopener noreferrer">GitHub</a><span class="by">by <strong>outzeroloop</strong></span></div>
+</header>
+<main>
+ <section class="hero" aria-labelledby="title">
+  <div class="hero-copy">
+   <div class="tag"><span class="dot"></span> OPEN SOURCE · ZERO FILTER</div>
+   <h1 id="title">Your GitHub<br>has <em>secrets.</em></h1>
+   <p class="intro">A brutally honest review of your GitHub profile. Real stats, wild roasts, and a dev personality you can wear with pride. Or shame.</p>
+   <form id="roast-form" class="roast-form">
+    <label for="username">GitHub username or profile URL</label>
+    <div class="input-line"><span class="input-icon" aria-hidden="true">@</span><input id="username" name="username" autocomplete="off" spellcheck="false" placeholder="e.g. torvalds" required><button type="submit" id="submit">Roast me</button></div>
+    <div id="form-status" role="status" class="status" aria-live="polite"></div>
+   </form>
+   <div class="try-row"><span>Curious?</span><button class="text-btn" id="demo" type="button">Try the demo</button><span class="tiny-sep"></span><span>No sign-up required.</span></div>
+   <div class="mode-line"><span>ROAST INTENSITY</span><div role="group" aria-label="Roast intensity" class="seg"><button type="button" data-mode="mild">Mild</button><button class="selected" type="button" data-mode="savage" aria-pressed="true">Savage</button><button type="button" data-mode="brutal">Brutal</button></div></div>
+  </div>
+  <div class="preview-zone">
+   <div class="preview-label"><span>THE RESULT</span><span id="display-type">SAMPLE PREVIEW</span></div>
+   <article class="roast-card" id="roast-card">
+    <div class="card-top"><span class="card-brand">DR<span>.</span> <span>DEVROAST</span></span><span class="serial" id="card-serial">#DEMO</span></div>
+    <div class="user-line"><div class="avatar" id="avatar">JD</div><div><h2 id="card-name">jane-dev</h2><p id="card-sub">@jane-dev · GitHub</p></div><div class="rank" id="card-rank">B</div></div>
+    <div class="personality"><span>YOUR DEV ARCHETYPE</span><strong id="card-type">The Side Quest Collector</strong></div>
+    <div class="card-metrics"><div><strong id="card-repos">42</strong><span>Public repos</span></div><div><strong id="card-stars">128</strong><span>Repo stars</span></div><div><strong id="card-lang">JS</strong><span>Top language</span></div></div>
+    <blockquote id="card-quote">"42 public repos. Your idea backlog has its own zip code."</blockquote>
+    <div class="card-bottom"><span id="card-score">PORTFOLIO SCORE: 69/100</span><span>OUTZEROLOOP</span></div>
+   </article>
+   <div class="share-row"><button type="button" id="download" class="outline">Download card</button><button type="button" id="share" class="outline">Share result</button></div>
+   <p class="preview-foot" id="preview-foot">Example data. Your roast will use your public GitHub profile.</p>
+  </div>
+ </section>
+ <section id="result" class="result-area" hidden aria-labelledby="result-title">
+   <div class="result-head"><div><span class="eyebrow">THE EVIDENCE</span><h2 id="result-title">The breakdown.</h2></div><a class="profile-link" id="profile-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">View GitHub profile</a></div>
+   <div class="results-grid">
+    <article class="panel score-panel"><div class="panel-top"><h3>Portfolio score</h3><span id="score-number" class="big-number">—</span></div><p>For entertainment, based on public activity and repository metadata. Not a measure of coding ability.</p><div id="score-bars"></div></article>
+    <article class="panel"><h3>Dev dossier</h3><dl id="dossier"></dl></article>
+    <article class="panel full"><div class="panel-top"><h3>The roast</h3><span id="engine" class="pill">RULE-BASED</span></div><p id="full-roast" class="full-roast"></p><button id="reroll" class="outline" type="button">Roast again</button><button id="ai-btn" class="outline" type="button" hidden>Try local AI roast</button><div id="ai-status" role="status" class="status"></div></article>
+    <article class="panel full"><h3>Make your profile better</h3><ul id="tips" class="tips"></ul><div class="muted" id="coverage"></div></article>
+   </div>
+ </section>
+ <section class="how" id="how"><div class="section-head"><div><span class="eyebrow">FROM REPOS TO ROASTS</span><h2>Three steps. No mercy.</h2></div><span class="muted">Your data stays in the browser by default.</span></div><div class="steps"><article><span class="step-icon">@</span><h3>Drop your handle.</h3><p>Any public GitHub username or profile link works.</p></article><article><span class="step-icon">#</span><h3>Face the facts.</h3><p>We inspect public repositories and profile stats to find your dev archetype.</p></article><article><span class="step-icon">✦</span><h3>Share the damage.</h3><p>Download your roast card and challenge your developer friends.</p></article></div></section>
+ <section class="faq" id="faq"><h2>Before you ask.</h2><details><summary>Is this a real assessment of my skill?</summary><p>No. It is a fun profile analysis, not a judgment of your ability. Public repositories don't reveal your full work.</p></details><details><summary>Is DevRoast actually AI?</summary><p>The hosted version uses transparent, rule-based jokes grounded in repository metadata. The open-source local server supports optional AI-generated roasts via Ollama.</p></details><details><summary>What data does DevRoast see?</summary><p>Only public GitHub profile and repository metadata. No login or private repositories. The app reads up to 200 public repositories and does not inspect your code. GitHub's public API has rate limits.</p></details><details><summary>Can I self-host it?</summary><p>Yes. The static application can run on GitHub Pages or another static host. An optional Node server supports local AI.</p></details></section>
+</main>
+<footer><span class="brand"><span class="brand-mark">DR<span>.</span></span> devroast<span class="accent">.</span></span><span>Built for the love of code. By OutZeroLoop.</span><a href="https://github.com/a1n2a3s6/devroast" target="_blank" rel="noopener noreferrer">Star on GitHub</a><span>Just for fun · No tracking</span></footer>
+</body>
+</html>
